@@ -41,14 +41,7 @@ const defaultEdgeOptions: DefaultEdgeOptions = {
   }
 };
 
-const nodes = shallowRef<Node<TaskState>[]>([
-  {
-    id: 'n1',
-    position: { x: 0, y: 0 },
-    data: { title: 'Node 1', id: 'n1' },
-    type: 'state'
-  }
-]);
+const nodes = shallowRef<Node<TaskState>[]>([]);
 
 const edges = shallowRef<Edge<StateEdgeData>[]>([]);
 
@@ -241,15 +234,25 @@ async function save(): Promise<TaskStateModel> {
 onMounted(() => {
   if (id.value) {
     const model = cloneDeep(store.models[id.value]);
-    if (!model) return;
+    if (model) {
+      id.value = model.id;
+      modelName.value = model.name;
+      startState.value = model.startState;
+      renameForm.name = model.name ?? '';
 
-    id.value = model.id;
-    modelName.value = model.name;
-    startState.value = model.startState;
-    renameForm.name = model.name ?? '';
-
-    edges.value = model.edges as Edge<StateEdgeData>[];
-    nodes.value = model.nodes as Node<TaskState>[];
+      edges.value = model.edges as Edge<StateEdgeData>[];
+      nodes.value = model.nodes as Node<TaskState>[];
+    } else {
+      const id = crypto.randomUUID();
+      nodes.value = [
+        {
+          id,
+          position: { x: 0, y: 0 },
+          data: { title: '', id: id },
+          type: 'state'
+        }
+      ];
+    }
   }
 });
 </script>
