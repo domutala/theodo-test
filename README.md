@@ -54,8 +54,8 @@ pnpm --version
 Cloner le dépôt, puis installer les dépendances :
 
 ```bash
-git clone <url-du-depot>
-cd <dossier-du-projet>
+git clone https://github.com/domutala/theodo-test
+cd theodo-test
 pnpm install
 ```
 
