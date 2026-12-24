@@ -91,7 +91,15 @@ pnpm build      # Construire l'application pour la production
 pnpm preview    # Prévisualiser la build de production
 pnpm lint       # Vérifier la qualité et le formatage du code
 pnpm typecheck  # Vérifier les types TypeScript et Vue
+pnpm db:push    # Synchroniser le schéma Drizzle avec PostgreSQL
+pnpm db:generate # Générer une migration Drizzle
+pnpm db:migrate # Appliquer les migrations PostgreSQL
 ```
+
+Les commandes `db:push` et `db:generate` utilisent `DATABASE_URL` depuis le
+fichier `.env`. Utilisez `db:push` pour synchroniser rapidement le schéma en
+développement, puis `db:generate` et `db:migrate` pour versionner et appliquer
+les migrations dans les environnements partagés ou de production.
 
 ## Structure principale
 

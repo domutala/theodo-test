@@ -1,17 +1,30 @@
 <script lang="ts" setup>
-import { useRouteQuery } from '@vueuse/router';
-
 import { useModelStore } from '~/store/models';
 import { useProjectStore } from '~/store/projects';
 
-const useQuery = useRouteQuery('open-task', '', {
-  transform: String,
-  mode: 'push'
-});
-
 const route = useRoute();
+const router = useRouter();
 const id = computed(() => route.params.id as string);
 const ready = ref(false);
+
+const taskQuery = computed<string>({
+  get: () => {
+    const value = route.query['open-task'];
+
+    return typeof value === 'string' ? value : '';
+  },
+  set: (value) => {
+    const query = { ...route.query };
+
+    if (value) {
+      query['open-task'] = value;
+    } else {
+      delete query['open-task'];
+    }
+
+    void router.push({ query });
+  }
+});
 
 const projectStore = useProjectStore();
 const { projects } = storeToRefs(projectStore);
@@ -100,7 +113,7 @@ function createTask(stateId?: string): void {
         v-model="tasks"
         :state-model="model"
         class="flex-1"
-        @select="(t) => (useQuery = t.id)"
+        @select="(t) => (taskQuery = t.id)"
       />
 
       <UButton

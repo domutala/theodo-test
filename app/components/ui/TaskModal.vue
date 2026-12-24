@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useRouteQuery } from '@vueuse/router';
 import type { DropdownMenuItem } from '@nuxt/ui';
 
 import { canTransition } from '~~/shared/utils/task-state';
@@ -12,9 +11,26 @@ const modelStore = useModelStore();
 const { tasks, projects } = storeToRefs(projectStore);
 const { models } = storeToRefs(modelStore);
 
-const taskId = useRouteQuery('open-task', '', {
-  transform: String,
-  mode: 'push'
+const route = useRoute();
+const router = useRouter();
+
+const taskId = computed<string>({
+  get: () => {
+    const value = route.query['open-task'];
+
+    return typeof value === 'string' ? value : '';
+  },
+  set: (value) => {
+    const query = { ...route.query };
+
+    if (value) {
+      query['open-task'] = value;
+    } else {
+      delete query['open-task'];
+    }
+
+    void router.push({ query });
+  }
 });
 
 const ready = ref(false);
