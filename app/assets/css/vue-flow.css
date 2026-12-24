@@ -1,0 +1,103 @@
+@import '@xyflow/vue/xy-theme.css';
+
+.vue-flow {
+  --xy-theme-primary: var(--ui-primary);
+
+  --xy-background-color: var(--ui-bg);
+  --xy-background-pattern-color: var(--ui-text);
+  --xy-background-pattern-dots-color: var(--ui-text);
+  --xy-background-pattern-lines-color: var(--ui-border);
+  --xy-background-pattern-cross-color: var(--ui-text-dimmed);
+
+  --xy-node-color: var(--ui-text);
+  --xy-node-background-color: var(--ui-bg);
+  --xy-node-border: 1px solid var(--ui-border);
+  --xy-node-border-radius: var(--ui-radius);
+  --xy-node-boxshadow-hover: 0 0 0 1px var(--ui-border-accented);
+  --xy-node-boxshadow-selected: 0 0 0 1px var(--ui-primary);
+
+  --xy-edge-stroke: var(--ui-text-dimmed);
+  --xy-edge-stroke-width: 1.5;
+  --xy-edge-stroke-selected: var(--ui-primary);
+
+  --xy-edge-label-color: var(--ui-text);
+  --xy-edge-label-background-color: var(--ui-bg);
+
+  --xy-connectionline-stroke: var(--ui-primary);
+  --xy-connectionline-stroke-width: 1.5;
+
+  --xy-handle-background-color: var(--ui-text-muted);
+  --xy-handle-border-color: var(--ui-bg);
+
+  --xy-selection-background-color: color-mix(
+    in srgb,
+    var(--ui-primary) 10%,
+    transparent
+  );
+
+  --xy-selection-border: 1px dashed var(--ui-primary);
+
+  --xy-controls-button-background-color: var(--ui-bg);
+  --xy-controls-button-background-color-hover: var(--ui-bg-elevated);
+  --xy-controls-button-color: var(--ui-text-muted);
+  --xy-controls-button-color-hover: var(--ui-text);
+  --xy-controls-button-border-color: var(--ui-border);
+  --xy-controls-box-shadow: var(--shadow-sm);
+
+  --xy-minimap-background-color: var(--ui-bg);
+  --xy-minimap-node-background-color: var(--ui-bg-accented);
+  --xy-minimap-node-stroke-color: var(--ui-border-accented);
+
+  --xy-minimap-mask-background-color: color-mix(
+    in srgb,
+    var(--ui-bg) 70%,
+    transparent
+  );
+
+  --xy-minimap-mask-stroke-color: var(--ui-border);
+
+  --xy-resize-background-color: var(--ui-primary);
+}
+
+.dark .vue-flow {
+  --xy-background-pattern-color: var(--ui-text-dimmed);
+  --xy-background-pattern-dots-color: var(--ui-text-dimmed);
+}
+
+.vue-flow__controls {
+  @apply overflow-hidden rounded-lg border border-default shadow-sm;
+}
+
+.vue-flow__controls-button {
+  @apply size-8 transition-colors;
+}
+
+.vue-flow__minimap {
+  @apply overflow-hidden rounded-lg border border-default shadow-sm;
+}
+
+.vue-flow__handle {
+  @apply size-2.5 transition-colors;
+}
+
+.vue-flow__handle:hover,
+.vue-flow__handle.connectingto,
+.vue-flow__handle.connectingfrom {
+  background-color: var(--ui-primary);
+}
+
+.vue-flow__handle.valid {
+  background-color: var(--ui-success);
+}
+
+.vue-flow__edgelabel-renderer {
+  z-index: 1000;
+}
+
+.vue-flow__attribution {
+  @apply rounded-tl-md bg-default/80 text-dimmed;
+}
+
+.vue-flow__attribution a {
+  color: var(--ui-text-muted);
+}

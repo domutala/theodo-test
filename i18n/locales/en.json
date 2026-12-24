@@ -1,0 +1,184 @@
+{
+  "seo": {
+    "title": "Theodo — Project and task management",
+    "description": "Manage your projects, tasks, and workflows in a simple, organized workspace."
+  },
+  "home": {
+    "title": "Organize your projects simply",
+    "description": "Centralize your projects, define your workflows, and track every task from one workspace.",
+    "introduction": "A web application for managing projects, tasks, and workflows. It lets you define a state model, view tasks on a Kanban board, and edit the workflow as a graph.",
+    "links": {
+      "repository": "View GitHub repository",
+      "profile": "View my GitHub profile"
+    },
+    "workflow": {
+      "title": "Custom workflows",
+      "description": "Create your own states and transitions to match the way your team tracks work."
+    },
+    "kanban": {
+      "title": "Kanban tracking",
+      "description": "View tasks by state, move them with drag and drop, and easily reprioritize your work."
+    },
+    "editor": {
+      "title": "Detailed descriptions",
+      "description": "Write rich descriptions with formatted text, lists, tables, emojis, and images."
+    }
+  },
+  "language": {
+    "label": "Language"
+  },
+  "task": {
+    "create": {
+      "title": {
+        "new": "Create a task",
+        "update": "Edit task"
+      },
+      "form": {
+        "title": {
+          "label": "Title",
+          "placeholder": "Task title",
+          "errors": {
+            "minLength": "The title must contain at least {min} characters.",
+            "maxLength": "The title cannot exceed {max} characters."
+          }
+        },
+        "state": {
+          "label": "State",
+          "placeholder": "Select a state"
+        },
+        "description": {
+          "label": "Description",
+          "placeholder": "Describe the task..."
+        }
+      },
+      "submit": {
+        "new": "Create task",
+        "update": "Save",
+        "cancel": "Cancel"
+      },
+      "success": {
+        "title": "Success",
+        "new": "The task was created successfully.",
+        "update": "The task was updated successfully."
+      }
+    },
+    "errors": {
+      "title": "Error",
+      "notFound": "Task not found.",
+      "projectNotFound": "Project not found.",
+      "invalidTransition": "This transition is not allowed.",
+      "unexpected": "An unexpected error occurred."
+    },
+    "error": {
+      "notFound": "Task not found."
+    },
+    "label": {
+      "unnamed": "Unnamed state",
+      "properties": "Properties"
+    },
+    "labels": {
+      "unnamed": "Unnamed state",
+      "empty": "No tasks",
+      "emptyDescription": "No description provided."
+    }
+  },
+  "state": {
+    "label": {
+      "unnamed": "Unnamed state",
+      "updateOrder": "Update order",
+      "endUpdateOrder": "Finish updating order",
+      "save": "Save"
+    },
+    "labels": {
+      "rename": "Rename",
+      "color": "Color"
+    },
+    "rename": {
+      "title": "Rename state",
+      "description": "Edit the name of this state in your workflow.",
+      "form": {
+        "title": {
+          "label": "State name",
+          "placeholder": "Enter a name",
+          "errors": {
+            "required": "The state name is required.",
+            "maxLength": "The name cannot exceed {max} characters."
+          }
+        }
+      },
+      "submit": {
+        "save": "Save",
+        "cancel": "Cancel"
+      }
+    }
+  },
+  "model": {
+    "labels": {
+      "name": "Workflow",
+      "new": "New workflow",
+      "unnamed": "Unnamed workflow"
+    },
+    "errors": {
+      "notFound": "Workflow not found."
+    },
+    "create": {
+      "success": {
+        "new": "The workflow was created successfully.",
+        "update": "The workflow was updated successfully."
+      }
+    },
+    "rename": {
+      "form": {
+        "name": {
+          "label": "Workflow name",
+          "placeholder": "Enter a workflow name"
+        }
+      },
+      "submit": {
+        "cancel": "Cancel",
+        "save": "Save"
+      }
+    }
+  },
+  "project": {
+    "labels": {
+      "new": "New project"
+    },
+    "errors": {
+      "notFound": "Project not found."
+    },
+    "create": {
+      "form": {
+        "name": {
+          "label": "Project name",
+          "errors": {
+            "required": "The project name is required.",
+            "minLength": "The project name must contain at least 2 characters.",
+            "maxLength": "The project name cannot exceed 250 characters."
+          }
+        },
+        "model": {
+          "label": "Workflow",
+          "placeholder": "Select a workflow",
+          "errors": {
+            "required": "Please select a workflow."
+          }
+        },
+        "description": {
+          "label": "Description",
+          "errors": {
+            "description": "The description is invalid."
+          }
+        }
+      },
+      "submit": {
+        "new": "Create project",
+        "update": "Save"
+      },
+      "success": {
+        "new": "The project was created successfully.",
+        "update": "The project was updated successfully."
+      }
+    }
+  }
+}

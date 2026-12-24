@@ -1,0 +1,185 @@
+{
+  "seo": {
+    "title": "Theodo — Gestion de projets et de tâches",
+    "description": "Gérez vos projets, vos tâches et vos workflows dans un espace de travail simple et organisé."
+  },
+  "home": {
+    "title": "Organisez vos projets simplement",
+    "description": "Centralisez vos projets, définissez vos workflows et suivez l'avancement de chaque tâche depuis un espace de travail unique.",
+    "introduction": "Application web de gestion de projets, de tâches et de workflows. Elle permet de définir un modèle d'états, de visualiser les tâches dans un tableau Kanban et de modifier le workflow sous forme de graphe.",
+    "links": {
+      "repository": "Voir le dépôt GitHub",
+      "profile": "Voir mon profil GitHub"
+    },
+    "workflow": {
+      "title": "Workflows personnalisables",
+      "description": "Créez vos propres états et transitions pour adapter le suivi des tâches à la façon dont votre équipe travaille."
+    },
+    "kanban": {
+      "title": "Suivi Kanban",
+      "description": "Visualisez les tâches par état, déplacez-les par glisser-déposer et réorganisez facilement les priorités."
+    },
+    "editor": {
+      "title": "Descriptions détaillées",
+      "description": "Rédigez des descriptions riches avec du texte formaté, des listes, des tableaux, des emojis et des images."
+    }
+  },
+  "language": {
+    "label": "Langue"
+  },
+  "task": {
+    "create": {
+      "title": {
+        "new": "Créer une tâche",
+        "update": "Modifier la tâche"
+      },
+      "form": {
+        "title": {
+          "label": "Titre",
+          "placeholder": "Titre de la tâche",
+          "errors": {
+            "minLength": "Le titre doit contenir au moins {min} caractères.",
+            "maxLength": "Le titre ne peut pas dépasser {max} caractères."
+          }
+        },
+        "state": {
+          "label": "État",
+          "placeholder": "Sélectionner un état"
+        },
+        "description": {
+          "label": "Description",
+          "placeholder": "Décrire la tâche..."
+        }
+      },
+      "submit": {
+        "new": "Créer la tâche",
+        "update": "Enregistrer",
+        "cancel": "Annuler"
+      },
+      "success": {
+        "title": "Succès",
+        "new": "La tâche a été créée avec succès.",
+        "update": "La tâche a été modifiée avec succès."
+      }
+    },
+    "errors": {
+      "title": "Erreur",
+      "notFound": "Tâche introuvable.",
+      "projectNotFound": "Projet introuvable.",
+      "invalidTransition": "Cette transition n'est pas autorisée.",
+      "unexpected": "Une erreur inattendue est survenue."
+    },
+    "error": {
+      "notFound": "Tâche introuvable."
+    },
+    "label": {
+      "unnamed": "État sans nom",
+      "properties": "Propriétés"
+    },
+    "labels": {
+      "unnamed": "État sans nom",
+      "empty": "Aucune tâche",
+      "emptyDescription": "Aucune description fournie."
+    }
+  },
+
+  "state": {
+    "label": {
+      "unnamed": "État sans nom",
+      "updateOrder": "Modifier l'ordre",
+      "endUpdateOrder": "Terminer la modification de l'ordre",
+      "save": "Enregistrer"
+    },
+    "labels": {
+      "rename": "Renommer",
+      "color": "Couleur"
+    },
+    "rename": {
+      "title": "Renommer l'état",
+      "description": "Modifiez le nom de cet état dans votre workflow.",
+      "form": {
+        "title": {
+          "label": "Nom de l'état",
+          "placeholder": "Saisir un nom",
+          "errors": {
+            "required": "Le nom de l'état est obligatoire.",
+            "maxLength": "Le nom ne peut pas dépasser {max} caractères."
+          }
+        }
+      },
+      "submit": {
+        "save": "Enregistrer",
+        "cancel": "Annuler"
+      }
+    }
+  },
+  "model": {
+    "labels": {
+      "name": "Workflow",
+      "new": "Nouveau workflow",
+      "unnamed": "Workflow sans nom"
+    },
+    "errors": {
+      "notFound": "Workflow introuvable."
+    },
+    "create": {
+      "success": {
+        "new": "Le workflow a été créé avec succès.",
+        "update": "Le workflow a été modifié avec succès."
+      }
+    },
+    "rename": {
+      "form": {
+        "name": {
+          "label": "Nom du workflow",
+          "placeholder": "Saisir un nom de workflow"
+        }
+      },
+      "submit": {
+        "cancel": "Annuler",
+        "save": "Enregistrer"
+      }
+    }
+  },
+  "project": {
+    "labels": {
+      "new": "Nouveau projet"
+    },
+    "errors": {
+      "notFound": "Projet introuvable."
+    },
+    "create": {
+      "form": {
+        "name": {
+          "label": "Nom du projet",
+          "errors": {
+            "required": "Le nom du projet est obligatoire.",
+            "minLength": "Le nom du projet doit contenir au moins 2 caractères.",
+            "maxLength": "Le nom du projet ne peut pas dépasser 250 caractères."
+          }
+        },
+        "model": {
+          "label": "Workflow",
+          "placeholder": "Sélectionner un workflow",
+          "errors": {
+            "required": "Veuillez sélectionner un workflow."
+          }
+        },
+        "description": {
+          "label": "Description",
+          "errors": {
+            "description": "La description est invalide."
+          }
+        }
+      },
+      "submit": {
+        "new": "Créer le projet",
+        "update": "Enregistrer"
+      },
+      "success": {
+        "new": "Le projet a été créé avec succès.",
+        "update": "Le projet a été modifié avec succès."
+      }
+    }
+  }
+}
