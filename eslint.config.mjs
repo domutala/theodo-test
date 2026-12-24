@@ -3,6 +3,7 @@ import withNuxt from './.nuxt/eslint.config.mjs';
 
 export default withNuxt({
   rules: {
+    '@stylistic/quote-props': 'off',
     '@stylistic/quotes': ['error', 'single', { avoidEscape: true }],
     '@stylistic/semi': ['error', 'always'],
     '@stylistic/operator-linebreak': 'off',

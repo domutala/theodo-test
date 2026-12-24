@@ -17,6 +17,21 @@ export default defineNuxtConfig({
     enabled: true
   },
 
+  app: {
+    head: {
+      script: [
+        {
+          src: 'https://analytics.runablejs.com/script.js',
+          'data-website-id': '2b8dc84f-0688-477d-ac4c-cf150a2467ef'
+        },
+        {
+          src: 'https://analytics.runablejs.com/recorder.js',
+          'data-website-id': '2b8dc84f-0688-477d-ac4c-cf150a2467ef'
+        }
+      ]
+    }
+  },
+
   css: ['~/assets/css/main.css', '@xyflow/vue/style.css'],
 
   ui: {
