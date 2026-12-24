@@ -65,10 +65,10 @@ Configurez ensuite la connexion PostgreSQL dans `.env` :
 cp .env.example .env
 ```
 
-Renseignez `DATABASE_URL`, puis créez la table des tâches :
+Renseignez `DATABASE_URL`, puis synchronisez le schéma de la base de données :
 
 ```bash
-psql "$DATABASE_URL" -f server/database/schema.sql
+pnpm db:push
 ```
 
 ## Lancer l'application en développement
