@@ -1,6 +1,15 @@
 <script setup lang="ts">
+import { useModelStore } from '~/store/models';
+import { useProjectStore } from '~/store/projects';
+
 const searchOpen = useState('search-open', () => false);
 const isProjectCreateOpen = ref(false);
+const modelStore = useModelStore();
+const projectStore = useProjectStore();
+
+onMounted(async () => {
+  await Promise.all([modelStore.loadModels(), projectStore.loadProjects()]);
+});
 
 defineShortcuts({
   meta_o: () => {

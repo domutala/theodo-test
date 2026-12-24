@@ -20,7 +20,11 @@ const modelStore = useModelStore();
 const { models } = storeToRefs(modelStore);
 
 const project = computed(() => projects.value[id.value]!);
-const model = computed(() => models.value[project.value.model]);
+const model = computed(() => {
+  if (!project.value) return;
+
+  return models.value[project.value.model];
+});
 
 const tasks = computed<Task[]>({
   get: () => projectStore.getTasks(id.value),
@@ -40,8 +44,14 @@ watch([ready, id], () => {
   }
 });
 
-onMounted(() => {
+onMounted(async () => {
+  await Promise.all([projectStore.loadProjects(), modelStore.loadModels()]);
   ready.value = true;
+  await projectStore.loadTasks(id.value);
+});
+
+watch(id, (projectId) => {
+  if (ready.value) void projectStore.loadTasks(projectId);
 });
 
 const isOpen = ref(false);

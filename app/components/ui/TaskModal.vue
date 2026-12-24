@@ -77,7 +77,7 @@ const stateItems = computed<DropdownMenuItem[]>(() => {
   });
 });
 
-function changeState(stateId: string): void {
+async function changeState(stateId: string): Promise<void> {
   const currentTask = task.value;
   const currentModel = model.value;
 
@@ -87,7 +87,7 @@ function changeState(stateId: string): void {
     return;
   }
 
-  projectStore.setTask({
+  await projectStore.saveTask({
     ...currentTask,
     state: stateId
   });

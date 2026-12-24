@@ -205,7 +205,7 @@ function onConnectEnd({ event, connectionState }: ConnectEndEvent): void {
   );
 }
 
-function save(): TaskStateModel {
+async function save(): Promise<TaskStateModel> {
   const model = {
     id: id.value ?? crypto.randomUUID(),
     name: modelName.value,
@@ -222,7 +222,7 @@ function save(): TaskStateModel {
     nodes: nodes.value
   };
 
-  store.setModel(model);
+  await store.saveModel(model);
 
   toast.add({
     description: id.value

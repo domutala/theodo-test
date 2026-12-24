@@ -1,0 +1,34 @@
+CREATE TABLE IF NOT EXISTS models (
+  id UUID PRIMARY KEY,
+  name VARCHAR(250),
+  states JSONB NOT NULL,
+  start_state VARCHAR(255),
+  logic JSONB NOT NULL,
+  edges JSONB NOT NULL,
+  nodes JSONB NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS projects (
+  id UUID PRIMARY KEY,
+  name VARCHAR(250) NOT NULL,
+  model UUID NOT NULL,
+  description TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS projects_model_idx ON projects (model);
+
+CREATE TABLE IF NOT EXISTS tasks (
+  id UUID PRIMARY KEY,
+  title VARCHAR(250) NOT NULL,
+  description TEXT,
+  state VARCHAR(255),
+  project UUID NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS tasks_project_idx ON tasks (project);

@@ -99,7 +99,7 @@ const { models } = storeToRefs(modelStore);
             slot: 'model-label' as const
           },
           ...Object.values(models).map((model) => ({
-            label: model.name,
+            label: model.name ?? $t('model.labels.unnamed'),
             icon: 'i-lucide-workflow',
             to: $localePath({ name: 'model-id', params: { id: model.id } })
           }))

@@ -16,7 +16,7 @@ mentions et de la coloration syntaxique.
 - Configuration des états et des transitions d'un workflow sous forme de graphe.
 - Validation des formulaires et messages d'erreur traduits en français et en anglais.
 - Éditeur de texte riche pour les descriptions de tâches.
-- Sauvegarde locale des données côté navigateur.
+- Persistance partagée des tâches dans PostgreSQL.
 - Interface responsive avec prise en charge des thèmes clair et sombre.
 
 ## Technologies utilisées
@@ -34,6 +34,8 @@ mentions et de la coloration syntaxique.
 | [Tiptap](https://tiptap.dev/) | Éditeur de texte riche utilisé pour les descriptions de tâches. |
 | [Nuxt i18n](https://i18n.nuxtjs.org/) | Internationalisation de l'application avec le français et l'anglais, configurés dans `i18n/locales/`. |
 | [TypeScript](https://www.typescriptlang.org/) | Typage statique du code client, serveur et des modèles partagés. |
+| [PostgreSQL](https://www.postgresql.org/) | Persistance partagée des tâches entre les utilisateurs et les sessions. |
+| [Drizzle ORM](https://orm.drizzle.team/) | Accès typé à PostgreSQL depuis les endpoints serveur. |
 
 ## Prérequis
 
@@ -57,9 +59,17 @@ cd <dossier-du-projet>
 pnpm install
 ```
 
-Les fonctionnalités actuelles ne nécessitent aucune variable d'environnement
-pour fonctionner en local. Le fichier `.env.example` est conservé comme point
-de départ si de nouvelles intégrations sont ajoutées ultérieurement.
+Configurez ensuite la connexion PostgreSQL dans `.env` :
+
+```bash
+cp .env.example .env
+```
+
+Renseignez `DATABASE_URL`, puis créez la table des tâches :
+
+```bash
+psql "$DATABASE_URL" -f server/database/schema.sql
+```
 
 ## Lancer l'application en développement
 

@@ -161,6 +161,7 @@ function onTaskChange(column: KanbanColumn, event: DraggableChangeEvent) {
   remainingTasks.splice(insertIndex, 0, updatedTask);
 
   projectStore.setTasks(currentTask.project, remainingTasks);
+  void projectStore.saveTask(updatedTask);
 
   emit('move', {
     task: updatedTask,

@@ -8,7 +8,10 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "lint": "eslint .",
-    "typecheck": "nuxt typecheck"
+    "typecheck": "nuxt typecheck",
+    "db:push": "drizzle-kit push",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate"
   },
   "dependencies": {
     "@iconify-json/iconoir": "^1.2.12",
@@ -30,10 +33,13 @@
     "@vueuse/core": "^14.4.0",
     "@vueuse/router": "^15.1.0",
     "@xyflow/vue": "^2.1.0",
+    "dotenv": "^18.0.10",
+    "drizzle-orm": "^1.0.0-rc.6",
     "lodash": "^4.18.1",
     "nuxt": "^4.7.1",
     "nuxt-csurf": "^1.6.6",
     "pinia": "^4.1.1",
+    "postgres": "^3.4.7",
     "scule": "^1.3.0",
     "shiki": "^4.6.1",
     "tailwindcss": "^4.3.5",
@@ -44,8 +50,10 @@
   "devDependencies": {
     "@nuxt/eslint": "^1.17.0",
     "@types/node": "^26.6.12",
+    "drizzle-kit": "1.0.0-rc.6",
     "eslint": "^10.17.0",
     "eslint-plugin-better-tailwindcss": "^4.12.0",
+    "tsx": "^4.23.16",
     "typescript": "^6.0.3",
     "vue-tsc": "^3.4.3"
   },

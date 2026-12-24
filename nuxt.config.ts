@@ -32,6 +32,10 @@ export default defineNuxtConfig({
     }
   },
 
+  runtimeConfig: {
+    databaseUrl: process.env.DATABASE_URL
+  },
+
   compatibilityDate: '2026-06-30',
 
   hub: {

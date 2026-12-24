@@ -110,7 +110,7 @@ function resetForm(): void {
   });
 }
 
-function onSubmit(event: FormSubmitEvent<Schema>): void {
+async function onSubmit(event: FormSubmitEvent<Schema>): Promise<void> {
   const editing = isEditing.value;
 
   try {
@@ -152,7 +152,7 @@ function onSubmit(event: FormSubmitEvent<Schema>): void {
       ...(targetState ? { state: targetState } : {})
     };
 
-    projectStore.setTask(value);
+    await projectStore.saveTask(value);
 
     id.value = value.id;
 

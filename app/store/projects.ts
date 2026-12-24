@@ -8,7 +8,9 @@ export const useProjectStore = defineStore(
   'projects',
   () => {
     const projects = ref<Record<string, Project>>({});
-    const tasks = ref<Task[]>(taskExemples);
+    const tasks = ref<Task[]>([]);
+    const isLoadingTasks = ref(false);
+    const { $csrfFetch } = useNuxtApp();
 
     function setProjet(value: Omit<Project, 'id'> & { id?: string }) {
       const id = value.id ?? crypto.randomUUID();
@@ -26,6 +28,26 @@ export const useProjectStore = defineStore(
       return projects.value[id]!;
     }
 
+    async function saveProject(
+      value: Omit<Project, 'id'> & { id?: string }
+    ): Promise<Project> {
+      const project = setProjet(value);
+      const savedProject = await $csrfFetch<Project>('/api/projects', {
+        method: 'POST',
+        body: project
+      });
+
+      projects.value = { ...projects.value, [savedProject.id]: savedProject };
+      return savedProject;
+    }
+
+    async function loadProjects(): Promise<void> {
+      const remoteProjects = await $fetch<Project[]>('/api/projects');
+      projects.value = Object.fromEntries(
+        remoteProjects.map((project) => [project.id, cloneDeep(project)])
+      );
+    }
+
     function setTask(task: Task): void {
       const index = tasks.value.findIndex((item) => item.id === task.id);
 
@@ -35,6 +57,34 @@ export const useProjectStore = defineStore(
         tasks.value.push(value);
       } else {
         tasks.value[index] = value;
+      }
+    }
+
+    async function saveTask(task: Task): Promise<void> {
+      setTask(task);
+      await $csrfFetch('/api/tasks', {
+        method: 'POST',
+        body: task
+      });
+    }
+
+    async function loadTasks(projectId: string): Promise<void> {
+      isLoadingTasks.value = true;
+
+      try {
+        const remoteTasks = await $fetch<Task[]>('/api/tasks', {
+          query: { project: projectId }
+        });
+
+        if (remoteTasks.length === 0) {
+          const localTasks = getTasks(projectId);
+          await Promise.all(localTasks.map((task) => saveTask(task)));
+          return;
+        }
+
+        setTasks(projectId, remoteTasks);
+      } finally {
+        isLoadingTasks.value = false;
       }
     }
 
@@ -56,8 +106,20 @@ export const useProjectStore = defineStore(
       return tasks.value.filter((task) => task.project === projectId);
     }
 
-    return { projects, setProjet, tasks, setTask, getTasks, setTasks };
+    return {
+      projects,
+      setProjet,
+      saveProject,
+      loadProjects,
+      tasks,
+      isLoadingTasks,
+      setTask,
+      saveTask,
+      loadTasks,
+      getTasks,
+      setTasks
+    };
   },
 
-  { persist: true }
+  { persist: false }
 );
