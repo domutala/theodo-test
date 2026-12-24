@@ -16,7 +16,8 @@ const items: NavigationMenuItem[][] = [
 
     {
       label: 'Settings',
-      icon: 'i-iconoir-settings'
+      icon: 'i-iconoir-settings',
+      to: localePath({ name: 'settings' })
     }
   ],
   [

@@ -4,6 +4,7 @@ import tailwindColors from 'tailwindcss/colors';
 
 defineProps<{ isSidebarCollapsed?: boolean }>();
 
+const localePath = useLocalePath();
 const colorMode = useColorMode();
 const { locale, locales, setLocale } = useI18n();
 
@@ -43,7 +44,8 @@ const items = computed<DropdownMenuItem[][]>(() => [
     },
     {
       label: 'Settings',
-      icon: 'i-iconoir-settings'
+      icon: 'i-iconoir-settings',
+      to: localePath({ name: 'settings' })
     }
   ],
   [

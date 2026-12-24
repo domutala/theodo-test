@@ -3,6 +3,7 @@ import assign from 'lodash/assign.js';
 
 import type { Project } from '~~/shared/types/project.js';
 import type { Task } from '~~/shared/types/task.js';
+import { useSettingsStore } from '~/store/settings';
 
 export const useProjectStore = defineStore(
   'projects',
@@ -11,6 +12,7 @@ export const useProjectStore = defineStore(
     const tasks = ref<Task[]>([]);
     const isLoadingTasks = ref(false);
     const { $csrfFetch } = useNuxtApp();
+    const settingsStore = useSettingsStore();
 
     function setProjet(value: Omit<Project, 'id'> & { id?: string }) {
       const id = value.id ?? crypto.randomUUID();
@@ -32,6 +34,9 @@ export const useProjectStore = defineStore(
       value: Omit<Project, 'id'> & { id?: string }
     ): Promise<Project> {
       const project = setProjet(value);
+
+      if (!settingsStore.isSyncEnabled) return project;
+
       const savedProject = await $csrfFetch<Project>('/api/projects', {
         method: 'POST',
         body: project
@@ -42,6 +47,8 @@ export const useProjectStore = defineStore(
     }
 
     async function loadProjects(): Promise<void> {
+      if (!settingsStore.isSyncEnabled) return;
+
       const remoteProjects = await $fetch<Project[]>('/api/projects');
       projects.value = Object.fromEntries(
         remoteProjects.map((project) => [project.id, cloneDeep(project)])
@@ -62,6 +69,9 @@ export const useProjectStore = defineStore(
 
     async function saveTask(task: Task): Promise<void> {
       setTask(task);
+
+      if (!settingsStore.isSyncEnabled) return;
+
       await $csrfFetch('/api/tasks', {
         method: 'POST',
         body: task
@@ -69,6 +79,8 @@ export const useProjectStore = defineStore(
     }
 
     async function loadTasks(projectId: string): Promise<void> {
+      if (!settingsStore.isSyncEnabled) return;
+
       isLoadingTasks.value = true;
 
       try {
@@ -121,5 +133,5 @@ export const useProjectStore = defineStore(
     };
   },
 
-  { persist: false }
+  { persist: { omit: ['isLoadingTasks'] } }
 );

@@ -27,6 +27,27 @@
   "language": {
     "label": "Language"
   },
+  "settings": {
+    "title": "Settings",
+    "description": "Manage the preferences for your workspace.",
+    "synchronization": {
+      "title": "Database synchronization",
+      "description": "When synchronization is disabled, projects, models, and tasks are kept only in this browser. They are no longer sent to the database, and remote changes are not loaded.",
+      "enabled": "Synchronization enabled",
+      "disabled": "Synchronization disabled"
+    },
+    "language": {
+      "title": "Language",
+      "description": "Choose the language used in the interface."
+    },
+    "theme": {
+      "title": "Theme",
+      "description": "Choose the appearance of the application.",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    }
+  },
   "task": {
     "create": {
       "title": {

@@ -27,6 +27,27 @@
   "language": {
     "label": "Langue"
   },
+  "settings": {
+    "title": "Paramètres",
+    "description": "Gérez les préférences de votre espace de travail.",
+    "synchronization": {
+      "title": "Synchronisation avec la base de données",
+      "description": "En désactivant la synchronisation, les projets, les modèles et les tâches sont conservés uniquement dans ce navigateur. Ils ne sont plus envoyés vers la base de données et les changements distants ne sont pas chargés.",
+      "enabled": "Synchronisation activée",
+      "disabled": "Synchronisation désactivée"
+    },
+    "language": {
+      "title": "Langue",
+      "description": "Choisissez la langue utilisée dans l’interface."
+    },
+    "theme": {
+      "title": "Thème",
+      "description": "Choisissez l’apparence de l’application.",
+      "light": "Clair",
+      "dark": "Sombre",
+      "system": "Système"
+    }
+  },
   "task": {
     "create": {
       "title": {
