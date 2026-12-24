@@ -50,7 +50,10 @@ const state = reactive<Partial<Schema>>({});
 
 async function onSubmit(event: FormSubmitEvent<Schema>) {
   try {
-    const project = await projectStore.saveProject(event.data);
+    const project = await projectStore.saveProject({
+      ...event.data,
+      ...(id.value ? { id: id.value } : {})
+    });
 
     toast.add({
       description: id.value
